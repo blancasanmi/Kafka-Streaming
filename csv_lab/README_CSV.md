@@ -35,6 +35,7 @@ Tasks:
 - Start Kafka using Docker
 - Verify the broker is running
 
+This is done
 ---
 
 ### Task 2 — Topic Design
@@ -44,6 +45,9 @@ Tasks:
   - Number of partitions
 - Justify your choices
 
+I did this by running this in my terminal : docker exec -it kafka kafka-topics --create --topic transactions_csv --bootstrap-server localhost:9092 --partitions 3 --replication-factor 1
+
+My number of partitions is 3 and I called my topic transactions_csv because I want it to be informative with regards of what we are doin in this first task of the lab.
 ---
 
 ### Task 3 — CSV Producer (Python)
@@ -85,9 +89,9 @@ Tasks:
 
 ## Reflection Questions
 
-- Why does Kafka not care about CSV structure?
-- What problems arise from CSV in streaming systems?
-- Why are offsets critical?
+- Why does Kafka not care about CSV structure? : It only stores bytes, it does not care about the content
+- What problems arise from CSV in streaming systems? :there are no column names, we dont know the types and changes in the structure of the csv can break the consumer
+- Why are offsets critical? consumers can continue where they stopped 
 
 ---
 
